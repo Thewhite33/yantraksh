@@ -1,0 +1,36 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+
+# Production artifacts
+build/
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Firebase Admin SDK key (CRITICAL for security)
+# serviceAccountKey.json
+
+# misc
+.DS_Store
+*.pem
+*.key
+
+# Log files
+*.log
+
+# Temporary files
+tmp/
+temp/
