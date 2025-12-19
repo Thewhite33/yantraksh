@@ -71,7 +71,7 @@ export function DashboardSection() {
             Live Updates
           </Badge>
           
-          <h2 className="text-4xl md:text-6xl  font-bold bg-gradient-to-r from-[#E100FF] via-[#E100FF] to-[#470DD0] bg-clip-text text-transparent mb-6">
+          <h2 className="text-4xl md:text-6xl  font-bold bg-gradient-to-r from-[#E100FF] via-[#f082ff] to-[#470DD0] bg-clip-text text-transparent mb-6">
             Real-Time Dashboard
           </h2>
           
@@ -141,7 +141,7 @@ export function DashboardSection() {
           <CardHeader className="pb-0">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <CardTitle className="text-2xl font-bold text-foreground">Competition Dashboard</CardTitle>
+                <CardTitle className="text-2xl font-bold text-foreground mt-4">Competition Dashboard</CardTitle>
                 <CardDescription>Live updates from all events and competitions</CardDescription>
               </div>
             </div>
