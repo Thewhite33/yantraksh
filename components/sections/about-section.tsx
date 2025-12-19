@@ -4,8 +4,12 @@ import { motion } from "framer-motion"
 
 export function AboutSection() {
   return (
-    <section id="about" className="bg-background px-6 py-24">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="bg-background px-6 py-24 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.p
           className="text-muted-foreground text-sm uppercase tracking-widest mb-8"
           initial={{ opacity: 0, y: 20 }}
@@ -41,19 +45,89 @@ export function AboutSection() {
           </motion.div>
 
           <motion.div
-            className="relative aspect-square overflow-hidden [clip-path:polygon(5%_0%,100%_0%,100%_95%,95%_100%,5%_100%,0%_5%)]"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            className="relative aspect-square group"
+            initial={{ opacity: 0, x: 30, scale: 0.95 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <img
-              src="/tech-festival-students-innovation-technology-event.jpg"
-              alt="Yantraksh Festival"
-              className="w-full h-full object-cover"
-            />
+            
+
+            
+
+            {/* Image container */}
+            <div className="relative  overflow-hidden bg-background h-full w-full z-10">
+              <motion.img
+                src="/tedx.heic"
+                alt="Yantraksh Festival"
+                className="w-full h-full object-cover"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              />
+              
+              {/* Gradient overlay on hover */}
+              {/* <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" /> */}
+              
+              {/* Shimmer effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            </div>
+
+            
+
+            {/* Floating tech elements */}
+            {/* <motion.div
+              className="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center"
+              animate={{
+                y: [0, -10, 0],
+                rotate: [0, 10, 0]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut"
+              }}
+            >
+              <span className="text-primary text-2xl">⚙️</span>
+            </motion.div> */}
+
+            {/* <motion.div
+              className="absolute -bottom-4 -left-4 w-12 h-12 rounded-full bg-accent/20 backdrop-blur-sm flex items-center justify-center"
+              animate={{
+                y: [0, 10, 0],
+                rotate: [0, -15, 0]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+                delay: 0.5
+              }}
+            >
+              <span className="text-accent text-xl">💻</span>
+            </motion.div> */}
           </motion.div>
         </div>
+
+        {/* Stats or features section */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          {[
+            { value: "1000+", label: "Participants" },
+            { value: "50+", label: "Events" },
+            { value: "24", label: "Hours" },
+            { value: "3", label: "Days" },
+          ].map((stat, index) => (
+            <div key={index} className="text-center p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/5 backdrop-blur-sm border border-white/10">
+              <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
+              <div className="text-muted-foreground">{stat.label}</div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )

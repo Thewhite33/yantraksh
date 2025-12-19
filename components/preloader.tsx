@@ -4,24 +4,21 @@ import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Shuffle from './shuffle';
 
-export function Preloader() {
-  const [isLoading, setIsLoading] = useState(true)
-
+export function Preloader({ onLoadingComplete }: { onLoadingComplete: () => void }) {
   useEffect(() => {
     // Simulate loading time
     const timer = setTimeout(() => {
-      setIsLoading(false)
+      onLoadingComplete()
     }, 3000)
 
     return () => clearTimeout(timer)
-  }, [])
+  }, [onLoadingComplete])
 
   const text = "YANTRAKSH"
   const letters = text.split("")
 
   return (
     <AnimatePresence mode="wait">
-      {isLoading && (
         <motion.div
           className="fixed inset-0 z-50 flex items-center justify-center bg-background"
           initial={{ opacity: 1 }}
@@ -42,7 +39,7 @@ export function Preloader() {
           <div className="relative z-10 flex flex-col items-center gap-8">
             {/* Animated text */}
                         <Shuffle
-              text="YANTRAKSH"
+              text="YANTRAKSH 6.0"
               shuffleDirection="right"
               duration={0.35}
               animationMode="evenodd"
@@ -55,7 +52,7 @@ export function Preloader() {
               loop={true}
               loopDelay={0.3}
               respectReducedMotion={true}
-              className=" text-4xl md:text-6xl text-cyan-500  "
+              className=" text-4xl md:text-6xl text-purple-600 "
               
 
             />
@@ -84,7 +81,7 @@ export function Preloader() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1 }}
             >
-              Technical Festival 2025
+              Technical Festival 2026
             </motion.p>
 
             {/* Loading bar */}
@@ -95,7 +92,7 @@ export function Preloader() {
               transition={{ duration: 0.5, delay: 1.2 }}
             >
               <motion.div
-                className="h-full bg-gradient-to-r from-cyan-800 to-[#470DD0]"
+                className="h-full bg-gradient-to-r from-[#E100FF] to-[#470DD0]"
                 initial={{ x: "-100%" }}
                 animate={{ x: "100%" }}
                 transition={{
@@ -107,34 +104,8 @@ export function Preloader() {
             </motion.div>
           </div>
 
-          {/* Animated circles */}
-          <motion.div
-            className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-indigo-500/10 blur-3xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "easeInOut",
-            }}
-          />
-          <motion.div
-            className="absolute bottom-1/4 right-1/4 w-40 h-40 rounded-full bg-purple-500/10 blur-3xl"
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.3, 0.5, 0.3],
-            }}
-            transition={{
-              duration: 2.5,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "easeInOut",
-              delay: 0.5,
-            }}
-          />
+         
         </motion.div>
-      )}
     </AnimatePresence>
   )
 }

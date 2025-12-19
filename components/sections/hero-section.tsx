@@ -80,7 +80,7 @@ export function HeroSection() {
         transition={{ duration: 1, delay: 0.8 }}
       >
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-center text-foreground mix-blend-difference">
-          Yantraksh <em className="italic">2025</em>
+          Yantraksh <em className="italic">2026</em>
         </h1>
       </motion.div>
 

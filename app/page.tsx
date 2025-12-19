@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react"
 import { LenisProvider } from "@/components/lenis-provider"
 import { CustomCursor } from "@/components/custom-cursor"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -13,13 +16,15 @@ import { DashboardSection } from "@/components/sections/dashboard-section"
 import { FooterSection } from "@/components/sections/footer-section"
 
 export default function Home() {
+  const [isPreloading, setIsPreloading] = useState(true)
+
   return (
     <LenisProvider>
       <main className="custom-cursor bg-background">
-        <Preloader />
+        {isPreloading && <Preloader onLoadingComplete={() => setIsPreloading(false)} />}
         <CustomCursor />
         <ThemeToggle />
-        <FloatingNavbar />
+        {!isPreloading && <FloatingNavbar />}
         <HeroSection />
         <ManifestoSection />
         <AboutSection />

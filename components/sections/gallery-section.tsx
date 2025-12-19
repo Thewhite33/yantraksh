@@ -16,7 +16,7 @@ export function GallerySection() {
   const items = [...galleryImages, ...galleryImages]
 
   return (
-    <section id="gallery" className="bg-primary py-24 overflow-hidden">
+    <section id="gallery" className=" py-24 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 mb-12">
         <motion.h2
           className="text-3xl md:text-4xl font-serif text-primary-foreground"
@@ -50,7 +50,7 @@ export function GallerySection() {
           {items.map((src, i) => (
             <div
               key={i}
-              className="flex-shrink-0 w-[300px] md:w-[400px] rounded-xl overflow-hidden shadow-2xl"
+              className="flex-shrink-0 w-[300px] md:w-[400px] rounded-xs overflow-hidden shadow-2xl"
               data-clickable
             >
               <img
