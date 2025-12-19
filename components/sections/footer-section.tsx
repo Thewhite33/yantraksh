@@ -154,7 +154,7 @@ export function FooterSection() {
         </div>
 
         <div className="text-center mb-16">
-          <h2 className="text-8xl sm:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-none tracking-tight" >
+          <h2 className="text-7xl sm:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-none tracking-tight" >
             Yantraksh
           </h2>
         </div>

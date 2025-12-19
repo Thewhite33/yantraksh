@@ -30,7 +30,7 @@ export default function Home() {
         <AboutSection />
         <EventsSection />
         <GallerySection />
-        {/* <PrizesSection /> */}
+        <PrizesSection />
         <DashboardSection />
         <FooterSection />
       </main>
