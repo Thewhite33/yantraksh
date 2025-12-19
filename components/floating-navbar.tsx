@@ -141,7 +141,7 @@ export function FloatingNavbar() {
                     onClick={() => handleNavClick(link.href)}
                     className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                       activeSection === link.href.substring(1)
-                        ? "bg-accent/20 text-foreground"
+                        ? "bg-white/10 text-foreground"
                         : "text-muted-foreground hover:bg-accent/10 hover:text-foreground"
                     }`}
                   >
