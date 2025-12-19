@@ -15,7 +15,7 @@ export function ManifestoSection() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[80vh] flex items-center justify-center bg-background px-6 py-32"
+      className="relative md:min-h-[80vh] flex items-center justify-center bg-background px-6 md:py-32"
     >
       <div className="max-w-5xl mx-auto relative">
         <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-center text-foreground/10">

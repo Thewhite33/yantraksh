@@ -190,17 +190,20 @@ export function DashboardSection() {
                     >
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 px-4 py-3 hover:bg-white/5 transition-colors">
                         {/* Rank */}
-                        <div className="w-full sm:w-16 text-left sm:text-center">
-                          <span className="text-xs sm:hidden text-muted-foreground mr-2">RANK:</span>
-                          <span className="font-bold text-lg sm:text-xl">
-                            {
-                              team.rank === 1 ? <Crown className="w-6 h-6 text-yellow-400 mx-auto" /> :
-                              team.rank === 2 ? <Medal className="w-6 h-6 text-gray-400 mx-auto" /> :
-                              team.rank === 3 ? <Award className="w-6 h-6 text-amber-600 mx-auto" /> :
-                              team.rank
-                            }
-                          </span>
-                        </div>
+                        <div className="flex items-center gap-2">
+    <span className="text-xs sm:hidden text-muted-foreground">RANK:</span>
+    <div className="flex items-center justify-center">
+      {team.rank === 1 ? (
+        <Crown className="w-6 h-6 text-yellow-400" />
+      ) : team.rank === 2 ? (
+        <Medal className="w-6 h-6 text-gray-400" />
+      ) : team.rank === 3 ? (
+        <Award className="w-6 h-6 text-amber-600" />
+      ) : (
+        <span className="font-bold text-lg sm:text-xl">{team.rank}</span>
+      )}
+    </div>
+  </div>
 
                         {/* Team Info */}
                         <div className="flex-1 flex items-center gap-4">
@@ -246,59 +249,76 @@ export function DashboardSection() {
                 </motion.div>
               </TabsContent>
 
-              <TabsContent value="results" className="space-y-4">
-                {eventResults.map((event, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                  >
-                    <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300">
-                      <CardContent className="p-6">
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-4 w-full">
-                          <div className="flex items-center gap-4">
-                            <div className={`p-3 rounded-xl ${getStatusColor(event.status)}`}>
-                              {event.status === "finished" && <Trophy className="w-6 h-6" />}
-                              {event.status === "ongoing" && <Clock className="w-6 h-6" />}
-                              {event.status === "upcoming" && <Target className="w-6 h-6" />}
-                            </div>
-                            <div>
-                              <h3 className="font-bold text-lg text-foreground">{event.name}</h3>
-                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground mt-1">
-                                <span className="flex items-center gap-1">
-                                  <Users className="w-3 h-3" />
-                                  {event.participants} participants
-                                </span>
-                                <span className="flex items-center gap-1">
-                                  <Clock className="w-3 h-3" />
-                                  {event.time}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
+              <TabsContent value="results">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ staggerChildren: 0.05 }}
+                >
+                  {/* Header */}
+                  <div className="hidden sm:flex px-4 py-2 text-xs text-muted-foreground font-medium bg-white/5 rounded-t-lg">
+                    <div className="w-16 text-center">STATUS</div>
+                    <div className="flex-1">EVENT</div>
+                    <div className="w-40 text-right">WINNER</div>
+                  </div>
+                  <Separator className="opacity-20" />
 
-                          <div className="text-left sm:text-right mt-4 sm:mt-0 w-full sm:w-auto">
-                            <div className="text-sm text-muted-foreground">Winner</div>
-                            <div className={`text-xl font-bold ${event.winner === "TBD" ? "text-muted-foreground" : "text-primary"}`}>
-                              {event.winner}
-                            </div>
-                            <Badge className={`mt-2 ${getStatusColor(event.status)}`}>
-                              {event.status === "finished" ? "Completed" : 
-                               event.status === "ongoing" ? "Live Now" : "Upcoming"}
-                            </Badge>
+                  {eventResults.map((event, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="group"
+                    >
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 px-4 py-3 hover:bg-white/5 transition-colors">
+                        {/* Status Column */}
+                        <div className="w-full sm:w-16 text-left sm:text-center">
+                          <span className="text-xs sm:hidden text-muted-foreground mr-2">STATUS:</span>
+                          <div className={`p-2 rounded-md inline-flex items-center ${getStatusColor(event.status)}`}>
+                            {event.status === "finished" && <Trophy className="w-4 h-4 sm:w-6 sm:h-6" />}
+                            {event.status === "ongoing" && <Clock className="w-4 h-4 sm:w-6 sm:h-6" />}
+                            {event.status === "upcoming" && <Target className="w-4 h-4 sm:w-6 sm:h-6" />}
+                            <span className="text-xs ml-1 sm:hidden">{event.status === "finished" ? "Completed" : event.status === "ongoing" ? "Live" : "Upcoming"}</span>
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
+
+                        {/* Event Info Column */}
+                        <div className="flex-1">
+                          <h3 className="font-bold text-base sm:text-lg text-foreground">{event.name}</h3>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-muted-foreground mt-1">
+                            <span className="flex items-center gap-1">
+                              <Users className="w-3 h-3" />
+                              {event.participants} participants
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3" />
+                              {event.time}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Winner Column */}
+                        <div className="w-full sm:w-40 text-left sm:text-right">
+                          <span className="text-xs sm:hidden text-muted-foreground mr-2">WINNER:</span>
+                          <div className={`text-base sm:text-xl font-bold ${event.winner === "TBD" ? "text-muted-foreground" : "text-primary"}`}>
+                            {event.winner}
+                          </div>
+                          <Badge className={`mt-2 ${getStatusColor(event.status)}`}>
+                            {event.status === "finished" ? "Completed" :
+                              event.status === "ongoing" ? "Live Now" : "Upcoming"}
+                          </Badge>
+                        </div>
+                      </div>
+                      {i < eventResults.length - 1 && <Separator className="opacity-10" />}
+                    </motion.div>
+                  ))}
+                </motion.div>
               </TabsContent>
 
               <TabsContent value="live" className="space-y-4">
                 <div className="text-center py-12">
-                  <div className="inline-block p-8 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20">
-                    <Clock className="w-16 h-16 mx-auto mb-4 text-primary" />
+                  <div className="inline-block p-8 rounded-2xl bg-gradient-to-br from-gray/10 to-indigo-500/10 border border-primary/20">
+                    <Clock className="w-16 h-16 mx-auto mb-4 text-white" />
                     <h3 className="text-2xl font-bold text-foreground mb-2">Live Stream Starting Soon</h3>
                     <p className="text-muted-foreground mb-6 max-w-md">
                       The live streaming dashboard will be activated during event hours. Stay tuned for real-time updates!
