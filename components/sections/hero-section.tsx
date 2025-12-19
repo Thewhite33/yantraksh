@@ -4,9 +4,9 @@ import { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 
 const images = [
-  "/robotics-competition-students-building-robot.jpg",
+  "https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Ftest1-emgndhaqd0c9h2db.a01.azurefd.net%2Fimages%2Fc1b64697-a3da-447d-98c1-0da2efc28160.png",
   "https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Ftest1-emgndhaqd0c9h2db.a01.azurefd.net%2Fimages%2Fedc2e5fb-a8d9-49eb-accf-d1a262c99472.png&s=1024",
-  "/tech-festival-circuit-board-electronics.jpg",
+  "https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Ftest1-emgndhaqd0c9h2db.a01.azurefd.net%2Fimages%2F27766a7b-2f9c-4bc2-9433-4fac0c3accec.png",
 ]
 
 export function HeroSection() {

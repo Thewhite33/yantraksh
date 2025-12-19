@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import Shuffle from './shuffle';
 
 export function Preloader() {
   const [isLoading, setIsLoading] = useState(true)
@@ -34,13 +35,31 @@ export function Preloader() {
             animate={{ scale: 1, opacity: 0.3 }}
             transition={{ duration: 1.5 }}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/20" />
+            <div className="absolute inset-0 " />
           </motion.div>
 
           {/* Main content */}
           <div className="relative z-10 flex flex-col items-center gap-8">
             {/* Animated text */}
-            <div className="flex gap-1">
+                        <Shuffle
+              text="YANTRAKSH"
+              shuffleDirection="right"
+              duration={0.35}
+              animationMode="evenodd"
+              shuffleTimes={1}
+              ease="power3.out"
+              stagger={0.03}
+              threshold={0.1}
+              triggerOnce={true}
+              triggerOnHover={true}
+              loop={true}
+              loopDelay={0.3}
+              respectReducedMotion={true}
+              className=" text-4xl md:text-6xl text-cyan-500  "
+              
+
+            />
+            {/* <div className="flex gap-1">
               {letters.map((letter, index) => (
                 <motion.span
                   key={index}
@@ -56,7 +75,7 @@ export function Preloader() {
                   {letter}
                 </motion.span>
               ))}
-            </div>
+            </div> */}
 
             {/* Subtitle */}
             <motion.p
@@ -76,7 +95,7 @@ export function Preloader() {
               transition={{ duration: 0.5, delay: 1.2 }}
             >
               <motion.div
-                className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"
+                className="h-full bg-gradient-to-r from-cyan-800 to-[#470DD0]"
                 initial={{ x: "-100%" }}
                 animate={{ x: "100%" }}
                 transition={{

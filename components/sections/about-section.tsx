@@ -41,7 +41,7 @@ export function AboutSection() {
           </motion.div>
 
           <motion.div
-            className="relative aspect-square  overflow-hidden"
+            className="relative aspect-square overflow-hidden [clip-path:polygon(5%_0%,100%_0%,100%_95%,95%_100%,5%_100%,0%_5%)]"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}

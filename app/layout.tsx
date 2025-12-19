@@ -4,6 +4,7 @@ import { Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
+import "./fonts.css"
 
 const space_grotesk = Space_Grotesk({
   subsets: ["latin"],
