@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Yantraksh – Technical Festival 2025",
   description:
     "Join us for Yantraksh, the premier technical festival featuring innovative events, competitions, and showcases of cutting-edge technology.",
-  generator: "v0.app",
+  generator: "main.app",
   icons: {
     icon: [
       {
