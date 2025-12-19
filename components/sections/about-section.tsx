@@ -122,9 +122,12 @@ export function AboutSection() {
             { value: "24", label: "Hours" },
             { value: "3", label: "Days" },
           ].map((stat, index) => (
-            <div key={index} className="text-center p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/5 backdrop-blur-sm border border-white/10">
-              <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
-              <div className="text-muted-foreground">{stat.label}</div>
+            <div key={index} className="relative group">
+              <img src="/set2.png" alt="Decorative Border" className="w-full  object-contain" />
+              <div className="absolute inset-0 flex flex-col items-center mt-3 md:mt-0 md:justify-center text-center">
+                <div className="text-2xl md:text-4xl font-bold text-purple-500 sm:mb-2">{stat.value}</div>
+                <div className="text-muted-foreground text-sm md:text-[16px]">{stat.label}</div>
+              </div>
             </div>
           ))}
         </motion.div>
