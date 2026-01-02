@@ -14,26 +14,29 @@ import { GallerySection } from "@/components/sections/gallery-section"
 import { PrizesSection } from "@/components/sections/prizes-section"
 import { DashboardSection } from "@/components/sections/dashboard-section"
 import { FooterSection } from "@/components/sections/footer-section"
+import Landing from "@/components/landing"
 
 export default function Home() {
   const [isPreloading, setIsPreloading] = useState(true)
 
   return (
-    <LenisProvider>
-      <main className="custom-cursor bg-background">
-        {isPreloading && <Preloader onLoadingComplete={() => setIsPreloading(false)} />}
-        <CustomCursor />
-        <ThemeToggle />
-        {!isPreloading && <FloatingNavbar />}
-        <HeroSection />
-        <ManifestoSection />
-        <AboutSection />
-        <EventsSection />
-        <GallerySection />
-        {/* <PrizesSection /> */}
-        <DashboardSection />
-        <FooterSection />
-      </main>
-    </LenisProvider>
+    // <LenisProvider>
+    //   <main className="custom-cursor bg-background">
+    //     {isPreloading && <Preloader onLoadingComplete={() => setIsPreloading(false)} />}
+    //     <Landing/>
+    //     <CustomCursor />
+    //     <ThemeToggle />
+    //     {!isPreloading && <FloatingNavbar />}
+    //     <HeroSection />
+    //     <ManifestoSection />
+    //     <AboutSection />
+    //     <EventsSection />
+    //     <GallerySection />
+    //     {/* <PrizesSection /> */}
+    //     <DashboardSection />
+    //     <FooterSection />
+    //   </main>
+    // </LenisProvider>
+    <Landing/>
   )
 }
